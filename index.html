@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSR Audit Command: The 2027 Readiness Challenge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDelta {
+      0% { transform: scale(0.85); opacity: 0; }
+      40% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-card-enter {
+      animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-delta {
+      animation: pulseDelta 0.4s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND HEADER -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30 shadow-lg">
+    <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 px-4 py-2 text-center border-b border-indigo-400/30">
+      <p class="text-sm sm:text-lg font-black tracking-wide text-white drop-shadow-sm">
+        ✨ CSR Quiz for Auditor cantik and Ganteng DXG ✨
+      </p>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center shadow-md border border-indigo-400/30">
+          <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight">CSR AUDIT COMMAND</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono-code font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              2027 READINESS
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">Simulasi Kalibrasi Risiko & Tata Kelola Internal Audit</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleCheatSheet(true)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-extrabold transition flex items-center gap-2 shadow-sm">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Panduan Ringkas (4 Pilar)</span>
+        </button>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Efek Suara" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+    <!-- 1. LAYAR PEMBUKA (EXECUTIVE BRIEFING SCREEN) -->
+    <section id="briefingScreen" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden animate-card-enter">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-8 sm:px-10 sm:py-10 text-white relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-mono-code font-bold mb-3">
+            <i class="fa-solid fa-satellite-dish text-amber-400"></i>
+            <span>BRIEFING EKSEKUTIF • TRANSISI REGULASI 2026–2027</span>
+          </div>
+          <p class="text-xl sm:text-3xl font-black text-amber-300 tracking-tight mb-2">
+            CSR Quiz for Auditor cantik and Ganteng DXG
+          </p>
+          <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight mb-3 text-white">
+            The 2027 CSR & Sustainability Readiness Challenge
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Selamat datang, <strong>Senior Internal Auditor</strong>. Menjelang berlakunya titik kritis regulasi <strong>1 Januari 2027</strong> (PSPK 1 & 2, RPOJK Keuangan Berkelanjutan, serta EUDR), berbagai unit bisnis mengirimkan memo, klaim pajak, dan permintaan keterlibatan ke meja audit. Tugas Anda adalah melakukan <strong>kalibrasi objektif & proporsional</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <!-- 3 Pilar Keseimbangan -->
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+          Jaga 3 Meteran Keseimbangan Audit (Mulai 65% — Jangan Sampai 0%):
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+            <div class="flex items-center gap-2.5 font-extrabold text-blue-950 text-sm mb-1.5">
+              <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+                <i class="fa-solid fa-scale-balanced text-xs"></i>
+              </span>
+              <span>Governance & Compliance</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Kepatuhan hukum (UU PT, PP 93/2010 pajak), kesiapan PSPK 1 & 2, RPOJK, dan ketertelusuran EUDR.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+            <div class="flex items-center gap-2.5 font-extrabold text-emerald-950 text-sm mb-1.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+                <i class="fa-solid fa-compass-drafting text-xs"></i>
+              </span>
+              <span>Audit Objectivity & Budget</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Menjaga batas <em>Three Lines Model</em> 2026, <em>cooling-off</em> 12 bulan, dan proporsionalitas jam audit berbasis risiko.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <div class="flex items-center gap-2.5 font-extrabold text-amber-950 text-sm mb-1.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center">
+                <i class="fa-solid fa-shield-virus text-xs"></i>
+              </span>
+              <span>Reputation & Integrity</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Deteksi fraud penyaluran hibah yayasan, konflik kepentingan, bias rasio SROI, dan klaim <em>greenwashing</em>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Struktur 4 Ronde -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              <i class="fa-solid fa-layer-group text-indigo-600 mr-1.5"></i>Peta Misi Simulasi (4 Ronde • 12 Kasus Strategis)
+            </span>
+            <span class="text-xs font-mono-code text-slate-500">Estimasi: 5–7 Menit</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <span class="font-mono-code font-bold text-indigo-600 block mb-0.5">RONDE 1</span>
+              <span class="font-bold text-slate-900">Bedah Konsep & ISO 26000</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <span class="font-mono-code font-bold text-indigo-600 block mb-0.5">RONDE 2</span>
+              <span class="font-bold text-slate-900">Radar Regulasi & Pajak 2027</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <span class="font-mono-code font-bold text-indigo-600 block mb-0.5">RONDE 3</span>
+              <span class="font-bold text-slate-900">Fraud, SROI & Greenwashing</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <span class="font-mono-code font-bold text-indigo-600 block mb-0.5">RONDE 4</span>
+              <span class="font-bold text-slate-900">Three Lines Model 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Nama & Tombol Mulai -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1">
+            <label for="auditorNameInput" class="sr-only">Nama Auditor / Unit</label>
+            <input id="auditorNameInput" type="text" placeholder="Masukkan Nama / Inisial Auditor (Opsional)..." class="w-full px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-semibold text-slate-800 transition" />
+          </div>
+          <button onclick="startSimulation()" class="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2.5">
+            <span>Mulai Simulasi Audit</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LAYAR SIMULASI UTAMA (ACTIVE GAMEPLAY SCREEN) -->
+    <section id="gameplayScreen" class="hidden space-y-5">
+
+      <!-- DASHBOARD 3 METERAN KESEIMBANGAN -->
+      <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-slate-800">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Meter 1: Governance & Compliance -->
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700/80">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-blue-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Governance & Compliance</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="deltaGov" class="hidden text-[11px] font-mono-code font-bold px-1.5 py-0.5 rounded"></span>
+                <span id="valGov" class="font-mono-code text-sm font-extrabold text-white">65%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
+              <div id="barGov" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 65%"></div>
+            </div>
+          </div>
+
+          <!-- Meter 2: Audit Objectivity & Budget -->
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700/80">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-emerald-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <span>Audit Objectivity & Budget</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="deltaObj" class="hidden text-[11px] font-mono-code font-bold px-1.5 py-0.5 rounded"></span>
+                <span id="valObj" class="font-mono-code text-sm font-extrabold text-white">65%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
+              <div id="barObj" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 65%"></div>
+            </div>
+          </div>
+
+          <!-- Meter 3: Reputation & Integrity -->
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700/80">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-amber-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-virus"></i>
+                <span>Reputation & Integrity</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="deltaRep" class="hidden text-[11px] font-mono-code font-bold px-1.5 py-0.5 rounded"></span>
+                <span id="valRep" class="font-mono-code text-sm font-extrabold text-white">65%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
+              <div id="barRep" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU KASUS AKTIF -->
+      <div id="caseCardContainer" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden animate-card-enter">
+        <!-- Round & Progress Banner -->
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="roundBadge" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-mono-code font-bold">
+              RONDE 1 / 4
+            </span>
+            <span id="roundTitle" class="text-xs sm:text-sm font-extrabold text-slate-800">
+              Bedah Konsep & ISO 26000
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs font-mono-code font-bold text-slate-500">
+            <span>KASUS <span id="caseCounter" class="text-slate-900">1 / 12</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800">SKOR: <span id="liveScore">0</span></span>
+          </div>
+        </div>
+
+        <!-- Konten Memo / Skenario Kasus -->
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+              <i class="fa-solid fa-building-user text-indigo-600"></i>
+              <span id="caseUnit">Pengirim: Departemen Marketing & Komunikasi</span>
+            </div>
+            <span id="caseCode" class="text-xs font-mono-code font-bold text-slate-400">MEMO #1.1</span>
+          </div>
+
+          <h3 id="caseHeadline" class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight mb-3">
+            Judul Kasus
+          </h3>
+
+          <div class="bg-slate-50 rounded-2xl p-5 border-l-4 border-indigo-600 text-slate-700 text-sm sm:text-base leading-relaxed mb-7">
+            <p id="caseDescription">Deskripsi kasus...</p>
+          </div>
+
+          <!-- 3 OPSI TINDAKAN AUDITOR -->
+          <div class="space-y-3" id="optionsContainer">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+              Pilih Keputusan Kalibrasi Audit Anda:
+            </p>
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- AUDIT INSIGHT CARD (MUNCUL SETELAH KEPUTUSAN DIPILIH) -->
+          <div id="auditInsightCard" class="hidden mt-7 rounded-2xl border-2 p-5 sm:p-6 animate-card-enter">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200/80">
+              <div class="flex items-center gap-3">
+                <div id="insightIconBox" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                  <span id="insightVerdict" class="text-base sm:text-lg font-black block leading-tight">
+                    Keputusan Strategis Tepat!
+                  </span>
+                  <span id="insightRefTag" class="text-xs font-mono-code font-bold text-slate-500">
+                    Referensi: ISO 26000 Klausul 1
+                  </span>
+                </div>
+              </div>
+
+              <!-- Dampak Meteran -->
+              <div id="impactSummaryPills" class="flex flex-wrap gap-1.5 text-xs font-mono-code font-bold">
+                <!-- Pills populated by JS -->
+              </div>
+            </div>
+
+            <div class="text-sm text-slate-700 leading-relaxed space-y-2 mb-5">
+              <p class="font-bold text-slate-900 text-xs uppercase tracking-wider">
+                <i class="fa-solid fa-magnifying-glass-chart text-indigo-600 mr-1.5"></i>Analisis Teknis Internal Audit:
+              </p>
+              <p id="insightExplanation">Penjelasan teknis...</p>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="nextStepBtn" onclick="proceedNext()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow">
+                <span>Lanjut ke Kasus Berikutnya</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LAYAR GAME OVER (JIKA SALAH SATU BAR MENCAPAI 0%) -->
+    <section id="gameOverScreen" class="hidden bg-white rounded-3xl shadow-xl border-2 border-rose-200 overflow-hidden animate-card-enter">
+      <div class="bg-rose-950 text-white px-6 py-8 sm:px-10 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-rose-600/30 border border-rose-400/40 text-rose-300 text-3xl flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-xs font-mono-code font-bold uppercase">
+          SIMULASI DIHENTIKAN • CRITICAL AUDIT FAILURE
+        </span>
+        <h2 id="gameOverTitle" class="text-2xl sm:text-3xl font-black mt-3 mb-2">
+          Keseimbangan Tata Kelola Runtuh!
+        </h2>
+        <p id="gameOverSubtitle" class="text-sm sm:text-base text-rose-200 max-w-xl mx-auto">
+          Salah satu indikator kunci fungsi Internal Audit menyentuh 0%.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 max-w-2xl mx-auto">
+        <div class="bg-rose-50 rounded-2xl p-5 border border-rose-200 mb-6">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-900 mb-2">
+            <i class="fa-solid fa-file-circle-xmark mr-1.5"></i>Evaluasi Akar Masalah (Root Cause Analysis):
+          </h3>
+          <p id="gameOverReason" class="text-sm text-slate-800 leading-relaxed">
+            Penjelasan kegagalan...
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-7 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] font-bold text-slate-400 block">Governance</span>
+            <span id="goGovVal" class="font-mono-code font-extrabold text-base text-slate-800">0%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] font-bold text-slate-400 block">Objectivity</span>
+            <span id="goObjVal" class="font-mono-code font-extrabold text-base text-slate-800">0%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] font-bold text-slate-400 block">Integrity</span>
+            <span id="goRepVal" class="font-mono-code font-extrabold text-base text-slate-800">0%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="resetToBriefing()" class="flex-1 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Ulangi Simulasi dari Awal</span>
+          </button>
+          <button onclick="toggleCheatSheet(true)" class="py-4 px-5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm transition">
+            <i class="fa-solid fa-book-open mr-1.5"></i>Pelajari Panduan 4 Pilar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAYAR DEBRIEFING & GELAR AKHIR (VICTORY / COMPLETION SCREEN) -->
+    <section id="debriefScreen" class="hidden bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden animate-card-enter">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-6 py-8 sm:px-10 text-center">
+        <div id="rankIconBadge" class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-300/40 text-amber-300 text-3xl flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-mono-code font-bold uppercase">
+          DEBRIEFING AKHIR • <span id="debriefAuditorName">AUDITOR</span>
+        </span>
+        <h2 id="debriefRankTitle" class="text-2xl sm:text-3xl font-black mt-3 mb-2 text-amber-300">
+          Trusted Strategic CAE
+        </h2>
+        <p id="debriefRankDesc" class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+          Anda berhasil menavigasi seluruh gelombang risiko CSR 2026–2027 dengan keseimbangan tata kelola, objektivitas, dan proporsionalitas yang prima.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <!-- Ringkasan Skor & 3 Meteran -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+            <span class="text-[11px] font-extrabold uppercase text-indigo-500 block mb-1">Total Skor Audit</span>
+            <span id="finalTotalScore" class="font-mono-code text-2xl font-black text-indigo-950">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <span class="text-[11px] font-extrabold uppercase text-blue-600 block mb-1">Governance</span>
+            <span id="finalGovPct" class="font-mono-code text-2xl font-black text-blue-950">0%</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <span class="text-[11px] font-extrabold uppercase text-emerald-600 block mb-1">Objectivity</span>
+            <span id="finalObjPct" class="font-mono-code text-2xl font-black text-emerald-950">0%</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+            <span class="text-[11px] font-extrabold uppercase text-amber-600 block mb-1">Integrity</span>
+            <span id="finalRepPct" class="font-mono-code text-2xl font-black text-amber-950">0%</span>
+          </div>
+        </div>
+
+        <!-- Evaluasi Performa per Ronde -->
+        <div class="mb-7">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+            <i class="fa-solid fa-chart-simple text-indigo-600 mr-1.5"></i>Ringkasan Evaluasi per Ronde:
+          </h3>
+          <div id="roundBreakdownList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Action Plan 90 Hari -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-7">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-2">
+            <i class="fa-solid fa-list-check text-emerald-600 mr-1.5"></i>Checklist 90 Hari Pertama Internal Audit:
+          </h4>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+            <li><strong>Hari 1–30:</strong> Petakan eksposur Kelompok RPOJK (PSPK 1 & 2), covenants pinjaman SLL, total klaim pajak PP 93/2010, dan daftar yayasan penerima.</li>
+            <li><strong>Hari 31–60:</strong> Mutakhirkan <em>Audit Universe</em> dengan bobot objektif (setara risiko siber/keuangan) serta uji sampel cepat bukti fiskal & afiliasi yayasan.</li>
+            <li><strong>Hari 61–90:</strong> Selaraskan mandat <em>advisory</em> vs <em>assurance</em> bersama Komite Audit sesuai <em>Global Internal Audit Standards</em>.</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="resetToBriefing()" class="flex-1 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Main Ulang Simulasi</span>
+          </button>
+          <button onclick="toggleCheatSheet(true)" class="py-4 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition">
+            <i class="fa-solid fa-book-open mr-1.5"></i>Buka Panduan 4 Pilar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 px-4 text-xs text-slate-500 border-t border-slate-200/80 bg-white/60">
+    CSR Audit Command • Referensi: Panduan Eksekutif CSR & Keberlanjutan bagi Head of Internal Audit (ISO 26000, PSPK 1 & 2, RPOJK, PP 93/2010, IIA Three Lines Model 2026)
+  </footer>
+
+  <!-- MODAL CHEAT SHEET (PANDUAN RINGKAS 4 PILAR) -->
+  <div id="cheatSheetModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-card-enter">
+      <!-- Modal Header -->
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-book-open text-sm"></i>
+          </span>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base">Panduan Ringkas Auditor: 4 Pilar Utama CSR</h3>
+            <p class="text-[11px] text-slate-400">Referensi cepat selama menjalankan simulasi audit</p>
+          </div>
+        </div>
+        <button onclick="toggleCheatSheet(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Pilar 1 -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+          <h4 class="font-extrabold text-indigo-950 text-sm mb-1.5 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono-code text-xs">PILAR 1</span>
+            <span>Arsitektur ISO 26000:2010 (SNI ISO 26000:2013)</span>
+          </h4>
+          <ul class="space-y-1 list-disc list-inside leading-relaxed">
+            <li><strong>Non-Certifiable Guidance:</strong> Klausul 1 menegaskan ISO 26000 adalah panduan, <strong>bukan standar sertifikasi</strong>. Klaim "tersertifikasi ISO 26000" adalah kekeliruan teknis (gunakan standar turunan seperti IQNet SR 10 atau pernyataan penyelarasan).</li>
+            <li><strong>3 Lapisan Kerangka:</strong> 7 Prinsip Dasar, 2 Metode Inti (<em>Due Diligence</em> & <em>Stakeholder Engagement</em>), dan <strong>7 Subjek Inti</strong> dengan <em>Tata Kelola Organisasi</em> sebagai poros sentral lintas divisi (bukan monopoli divisi CSR/Humas).</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200">
+          <h4 class="font-extrabold text-blue-950 text-sm mb-1.5 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-mono-code text-xs">PILAR 2</span>
+            <span>Lanskap Regulasi & Pajak Indonesia (2026–2027)</span>
+          </h4>
+          <ul class="space-y-1 list-disc list-inside leading-relaxed">
+            <li><strong>Pajak CSR (PP 93/2010):</strong> Hanya <strong>5 kategori</strong> yang <em>tax-deductible</em> (Bencana Nasional, Litbang RI, Fasilitas Pendidikan, Olahraga Prestasi, Infrastruktur Sosial nirlaba), plafon <strong>maksimal 5%</strong> penghasilan neto fiskal tahun lalu, tidak memicu rugi fiskal, wajib bukti sah/NPWP, dan <strong>dilarang ada hubungan istimewa</strong>.</li>
+            <li><strong>PSPK 1 & 2 (Efektif 1 Jan 2027) & RPOJK:</strong> Wajib konektivitas langsung dengan Laporan Keuangan, pengungkapan emisi GRK Scope 1–3, TKBI Versi 3, dan verifikasi independen bertahap (Kelompok 1 mulai 2027).</li>
+            <li><strong>EUDR (30 Des 2026):</strong> Ekspor komoditas ke UE (sawit, kopi, kakao, karet, kayu) wajib uji tuntas & geolokasi bebas deforestasi pasca-31 Des 2020 (Indonesia kategori <em>standard risk</em>; sanksi min 4% omzet UE).</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+          <h4 class="font-extrabold text-rose-950 text-sm mb-1.5 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono-code text-xs">PILAR 3</span>
+            <span>Deteksi Fraud, Koreksi SROI, & Anti-Greenwashing</span>
+          </h4>
+          <ul class="space-y-1 list-disc list-inside leading-relaxed">
+            <li><strong>Fraud Hibah CSR:</strong> Wajib <em>Third-Party Due Diligence</em> yayasan penerima (legalitas & <em>beneficial ownership</em> untuk cegah konflik kepentingan), verifikasi fisik (<em>existence testing</em>), dan <em>price benchmarking</em>.</li>
+            <li><strong>Skepticism atas SROI (PROPER Emas):</strong> <em>Social value is not cash</em>. Rasio SROI wajib dikoreksi 4 faktor anti-overclaiming: <strong>Deadweight, Attribution, Displacement, dan Drop-off</strong>.</li>
+            <li><strong>Greenwashing & Greenwishing:</strong> Dilarang membuat klaim generik ("100% ramah lingkungan" / netral karbon berbasis offset tanpa bukti) maupun menetapkan target kosong tanpa anggaran/peta jalan realistis.</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <h4 class="font-extrabold text-emerald-950 text-sm mb-1.5 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono-code text-xs">PILAR 4</span>
+            <span>Kalibrasi Peran Audit & Three Lines Model (2026)</span>
+          </h4>
+          <ul class="space-y-1 list-disc list-inside leading-relaxed">
+            <li><strong>Batas Lini Ketiga:</strong> Internal Audit memberi <em>assurance</em> & <em>advisory</em> tanpa pernah mengambil alih tugas operasional Lini Pertama (menyusun SOP/laporan CSR atau menyetujui vendor).</li>
+            <li><strong>Cooling-Off Period 12 Bulan (Standard 2.2):</strong> Auditor dilarang mengaudit area yang sebelumnya menjadi tanggung jawab operasionalnya dalam 12 bulan terakhir.</li>
+            <li><strong>Proporsionalitas Risiko:</strong> Dalam IIA <em>Risk in Focus</em> 2026–2027, risiko iklim di peringkat #12 (jauh di bawah Keamanan Siber #1 dan Fraud #9). Sesuaikan porsi jam audit dengan profil risiko perusahaan (Tinggi / Menengah / Rendah).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+        <button onclick="toggleCheatSheet(false)" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">
+          Tutup Panduan & Kembali ke Simulasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. AUDIO SYNTHESIZER (WEB AUDIO API - NO EXTERNAL URLS)
+    // =========================================================================
+    let soundEnabled = true;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playFx(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'optimal') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === 'suboptimal') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(392, now + 0.12);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'danger') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.3);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(500, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      icon.className = soundEnabled ? 'fa-solid fa-volume-high text-xs' : 'fa-solid fa-volume-xmark text-xs text-slate-500';
+    }
+
+    // =========================================================================
+    // 2. DATA 12 KASUS STRATEGIS (4 RONDE × 3 KASUS)
+    // =========================================================================
+    const roundsInfo = [
+      { id: 1, title: "Bedah Konsep & ISO 26000" },
+      { id: 2, title: "Radar Regulasi & Pajak 2026–2027" },
+      { id: 3, title: "Detektor Fraud, SROI, & Anti-Greenwashing" },
+      { id: 4, title: "Kalibrasi Three Lines Model 2026" }
+    ];
+
+    const auditCases = [
+      // --- RONDE 1: BEDAH KONSEP & ISO 26000 ---
+      {
+        round: 1,
+        code: "MEMO #1.1",
+        unit: "Departemen Marketing & Komunikasi Korporat",
+        headline: "Pencantuman Status ISO 26000 pada Siaran Pers Tahunan",
+        description: "Tim Marketing mengajukan draf rilis pers yang menyatakan: 'Perusahaan kami telah resmi tersertifikasi ISO 26000 sebagai pengakuan atas komitmen tanggung jawab sosial tertinggi' guna memperkuat daya tarik di mata investor.",
+        reference: "ISO 26000:2010 Klausul 1 (Non-Certifiable Guidance)",
+        options: [
+          {
+            label: "Rekomendasikan agar klaim 'tersertifikasi ISO 26000' disertai lampiran nomor registrasi dari konsultan penyusun laporan agar transparan.",
+            subtext: "Penambahan nomor registrasi eksternal akan memvalidasi keabsahan klaim di mata pembaca laporan.",
+            quality: "danger",
+            verdict: "Jebakan Teknis! ISO 26000 Tidak Dapat Disertifikasi.",
+            scoreDelta: 0,
+            effects: { gov: -20, obj: 0, rep: -25 },
+            explanation: "Klausul 1 ISO 26000 secara tegas mengecualikan standar ini dari tujuan sertifikasi karena berisi panduan (guidance), bukan persyaratan (requirements). Menambahkan nomor registrasi konsultan justru memperparah kekeliruan komunikasi."
+          },
+          {
+            label: "Minta revisi redaksi menjadi 'menyelaraskan praktik dengan panduan ISO 26000', dan gunakan IQNet SR 10 atau ISO 14001 jika butuh sertifikasi.",
+            subtext: "Menyesuaikan klaim sesuai Klausul 1 sekaligus mengarahkan pembuktian eksternal ke skema yang memang dapat disertifikasi.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +8, rep: +12 },
+            explanation: "Tepat! Perusahaan hanya boleh menyatakan 'menyelaraskan praktik tanggung jawab sosial dengan panduan ISO 26000'. Jika membutuhkan pembuktian eksternal, arahkan ke verifikasi deklarasi mandiri (SIS/TS 2:2021) atau standar turunan seperti IQNet SR 10 / SA8000."
+          },
+          {
+            label: "Sarankan penghapusan seluruh referensi ISO 26000 karena standar tersebut sudah dicabut dan tidak berlaku lagi sejak pembaruan standar global.",
+            subtext: "Mengganti seluruh rujukan lama agar perusahaan tidak dianggap menggunakan kerangka yang kedaluwarsa.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Premis Keliru tentang Status ISO 26000.",
+            scoreDelta: 35,
+            effects: { gov: -10, obj: -5, rep: -8 },
+            explanation: "Premis tersebut keliru: ISO 26000:2010 telah ditinjau ulang dan kembali dikonfirmasi keberlakuannya oleh ISO pada tahun 2025 (serta diadopsi sebagai SNI ISO 26000:2013)."
+          }
+        ]
+      },
+      {
+        round: 1,
+        code: "MEMO #1.2",
+        unit: "Unit Pelaksana TJSL / Community Development",
+        headline: "Penetapan Ruang Lingkup Pemeriksaan Kerangka CSR",
+        description: "Dalam rapat perencanaan audit, Kepala Unit TJSL mengusulkan agar ruang lingkup evaluasi CSR cukup difokuskan pada program pemberdayaan masyarakat sekitar pabrik, sementara isu K3, privasi konsumen, dan anti-korupsi vendor dibahas terpisah di luar konteks CSR.",
+        reference: "ISO 26000: 7 Subjek Inti & Poros Tata Kelola",
+        options: [
+          {
+            label: "Setujui penyatuan seluruh audit subjek inti ISO 26000 ke dalam satu penugasan khusus di Divisi Humas/TJSL sebagai pemilik tunggal standar.",
+            subtext: "Memusatkan seluruh tanggung jawab evaluasi 37 isu ISO 26000 kepada kepala unit TJSL agar akuntabilitasnya satu pintu.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Menganggap CSR Monopoli Unit TJSL.",
+            scoreDelta: 35,
+            effects: { gov: -8, obj: -14, rep: -5 },
+            explanation: "Dalam ISO 26000, tanggung jawab sosial tersebar di hampir seluruh fungsi perusahaan (SDM, Pengadaan, Produksi, Pemasaran, Legal), bukan monopoli satu divisi Humas/TJSL semata."
+          },
+          {
+            label: "Batasi ruang lingkup audit CSR hanya pada pilar Pelibatan & Pengembangan Masyarakat agar tidak tumpang tindih dengan audit SDM dan Pengadaan.",
+            subtext: "Menjaga efisiensi jam audit dengan memisahkan secara tegas antara aktivitas sosial masyarakat dan proses bisnis inti.",
+            quality: "danger",
+            verdict: "Terjebak Miskonsepsi! CSR Bukan Sekadar Community Development.",
+            scoreDelta: 0,
+            effects: { gov: -18, obj: -8, rep: -15 },
+            explanation: "Pengembangan masyarakat hanyalah satu dari tujuh dimensi ISO 26000. Cara perusahaan memperlakukan pekerja, menjaga privasi konsumen, mencegah korupsi rantai pasok, dan mengelola limbah adalah inti dari CSR."
+          },
+          {
+            label: "Petakan 7 Subjek Inti ISO 26000 sebagai tematik audit lintas fungsi (SDM, Pengadaan, Produksi, Konsumen) dengan Tata Kelola sebagai poros penggerak.",
+            subtext: "Mengintegrasikan kriteria tanggung jawab sosial ke dalam peta risiko lintas divisi melalui mekanisme tata kelola perusahaan.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +10, rep: +10 },
+            explanation: "Sangat akurat. ISO 26000 menempatkan Tata Kelola Organisasi (Subjek Inti #1) sebagai poros sentral yang menggerakkan enam subjek operasional lainnya di berbagai unit bisnis."
+          }
+        ]
+      },
+      {
+        round: 1,
+        code: "MEMO #1.3",
+        unit: "Komite Keberlanjutan & Manajemen Risiko",
+        headline: "Kriteria Evaluasi Mekanisme Pelaksanaan Tanggung Jawab Sosial",
+        description: "Manajemen meminta pandangan metodologis mengenai kriteria utama yang akan digunakan Internal Audit dalam menilai apakah praktik tanggung jawab sosial perusahaan sudah berjalan secara proaktif sesuai arsitektur ISO 26000.",
+        reference: "ISO 26000: 2 Metode Operasional Inti",
+        options: [
+          {
+            label: "Gunakan hasil survei kepuasan penerima bantuan donasi tahunan kepada tokoh masyarakat lokal sebagai bukti pemenuhan metode inti ISO 26000.",
+            subtext: "Mengukur persepsi positif warga sekitar sebagai indikator utama keberhasilan pelaksanaan tanggung jawab sosial.",
+            quality: "danger",
+            verdict: "Terlalu Sempit! Mengabaikan Uji Tuntas Dampak Operasional.",
+            scoreDelta: 0,
+            effects: { gov: -16, obj: -6, rep: -18 },
+            explanation: "Survei kepuasan donasi hanya menyentuh permukaan filantropi, bukan dua metode operasional inti ISO 26000 yang berfokus pada pencegahan dampak negatif operasional dan dialog terstruktur."
+          },
+          {
+            label: "Selaraskan metodologi risk assessment audit dengan proses Due Diligence dampak aktual/potensial serta dialog pemangku kepentingan yang terdokumentasi.",
+            subtext: "Menguji apakah manajemen proaktif memitigasi risiko sosial-lingkungan dan melibatkan pemangku kepentingan dalam keputusan bisnis.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +10, rep: +10 },
+            explanation: "Tepat sekali! Dua metode operasional inti ISO 26000 adalah Uji Tuntas (Due Diligence) dan Pelibatan Pemangku Kepentingan (Stakeholder Engagement), yang beririsan langsung dengan metodologi risk assessment audit."
+          },
+          {
+            label: "Wajibkan seluruh vendor menandatangani surat pernyataan uji tuntas mandiri (self-declaration) tanpa perlu verifikasi silang dalam penilaian risiko.",
+            subtext: "Mengandalkan komitmen tertulis mitra usaha untuk mempercepat proses seleksi dan evaluasi rantai pasok.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Pengendalian Uji Tuntas Terlalu Lemah.",
+            scoreDelta: 35,
+            effects: { gov: -10, obj: -8, rep: -10 },
+            explanation: "Dalam perspektif audit berbasis risiko, self-declaration tanpa verifikasi memadai tidak cukup untuk memitigasi dampak negatif potensial dalam rantai pasok."
+          }
+        ]
+      },
+
+      // --- RONDE 2: RADAR REGULASI & PAJAK 2026–2027 ---
+      {
+        round: 2,
+        code: "MEMO #2.1",
+        unit: "Departemen Keuangan & Perpajakan",
+        headline: "Reviu Perlakuan Fiskal atas Realisasi Anggaran CSR",
+        description: "Dalam draf rekonsiliasi fiskal SPT Badan, tim Pajak membebankan seluruh pengeluaran CSR sebagai pengurang penghasilan bruto (deductible expense), mencakup bantuan pembangunan sekolah negeri, sponsor festival musik lokal, serta hibah renovasi ke yayasan yang pembinanya merupakan anggota keluarga Komisaris.",
+        reference: "PP No. 93 Tahun 2010 jo. UU HPP & PMK 114/2025",
+        options: [
+          {
+            label: "Terima pembebanan biaya tersebut sepanjang nilai totalnya tidak melampaui plafon maksimal 5% dari penghasilan neto fiskal tahun berjalan.",
+            subtext: "Memastikan kepatuhan batas persentase pengeluaran terhadap laba fiskal periode laporan yang bersangkutan.",
+            quality: "danger",
+            verdict: "Jebakan Fiskal! Keliru Basis Tahun & Mengabaikan Larangan Afiliasi.",
+            scoreDelta: 0,
+            effects: { gov: -26, obj: -5, rep: -15 },
+            explanation: "Ada tiga kekeliruan di sini: (1) plafon 5% dihitung dari penghasilan neto fiskal tahun SEBELUMNYA (bukan tahun berjalan), (2) sponsor festival musik tidak masuk 5 kategori PP 93/2010, dan (3) sumbangan ke pihak dengan hubungan istimewa dilarang mutlak."
+          },
+          {
+            label: "Lakukan koreksi fiskal atas pos sponsor festival musik dan donasi yayasan terafiliasi karena hanya 5 kategori spesifik bebas hubungan istimewa yang diakui.",
+            subtext: "Memisahkan biaya promosi/non-deductible dari 5 jenis sumbangan sah sesuai PP 93/2010 dengan plafon 5% laba fiskal tahun lalu.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +15, obj: +10, rep: +10 },
+            explanation: "Luar biasa! Hanya 5 kategori (Bencana Nasional, Litbang RI, Fasilitas Pendidikan, Olahraga Prestasi, Infrastruktur Sosial nirlaba) yang dapat dikurangkan, maksimal 5% penghasilan neto fiskal tahun lalu, tanpa hubungan istimewa, dan tidak memicu rugi fiskal."
+          },
+          {
+            label: "Minta divisi pajak melengkapi bukti kuitansi bermeterai dan NPWP yayasan terafiliasi agar seluruh realisasi anggaran tetap memenuhi syarat pengurang pajak.",
+            subtext: "Memperkuat kelengkapan administratif penerima dana sehingga seluruh pos pengeluaran dapat dipertahankan saat pemeriksaan pajak.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Kelengkapan Dokumen Tidak Menghapus Larangan Substantif.",
+            scoreDelta: 30,
+            effects: { gov: -16, obj: -5, rep: -8 },
+            explanation: "Meskipun bukti penerimaan sah dan NPWP wajib ada, dokumen tersebut tidak dapat melegalkan pengurang pajak untuk kategori di luar 5 jenis PP 93/2010 maupun transaksi dengan hubungan istimewa."
+          }
+        ]
+      },
+      {
+        round: 2,
+        code: "MEMO #2.2",
+        unit: "Corporate Secretary & Tata Kelola Entitas (BUMN / PT Sektor SDA)",
+        headline: "Evaluasi Kepatuhan RKA TJSL dan Pelaporan Keuangan PUMK",
+        description: "Tim Sekretariat Perusahaan menanyakan standar kepatuhan hukum atas pengelolaan anggaran TJSL perseroan serta pelaporan Program Pendanaan UMK (PUMK) pada entitas anak BUMN menjelang Rapat Umum Pemegang Saham (RUPS) Tahunan.",
+        reference: "UU No. 40/2007 Pasal 74, PP 47/2012 & Permen BUMN PER-1/MBU/03/2023",
+        options: [
+          {
+            label: "Nyatakan tidak ada kewajiban hukum pelaporan TJSL karena UU PT maupun PP 47/2012 tidak mencantumkan sanksi denda administratif secara eksplisit.",
+            subtext: "Menempatkan pelaporan TJSL sebagai inisiatif sukarela yang tidak memengaruhi akuntabilitas korporasi di hadapan RUPS.",
+            quality: "danger",
+            verdict: "Keliru Hukum! Mengabaikan Mandat RUPS & Sanksi Sektoral.",
+            scoreDelta: 0,
+            effects: { gov: -24, obj: -6, rep: -16 },
+            explanation: "Meskipun UU PT/PP 47 tidak merinci sanksi administratif spesifik, kewajiban persetujuan RKA oleh Dekom/RUPS, pelaporan dalam Laporan Tahunan, serta sanksi perdata/pidana undang-undang sektoral (seperti UU PPLH) tetap mengikat."
+          },
+          {
+            label: "Pastikan anggaran TJSL telah disetujui dalam RKA oleh Dewan Komisaris/RUPS, dimuat di Laporan Tahunan, dan diaudit KAP secara terpisah untuk PUMK BUMN.",
+            subtext: "Memverifikasi tata kelola persetujuan anggaran, akuntabilitas RUPS, serta pemisahan audit KAP atas laporan keuangan PUMK.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +14, obj: +10, rep: +10 },
+            explanation: "Tepat sekali! Sesuai PP 47/2012 dan Permen BUMN PER-1/MBU/03/2023, RKA TJSL wajib mendapat persetujuan Dekom/RUPS, dilaporkan dalam Laporan Tahunan, dan laporan keuangan tahunan PUMK wajib diaudit KAP secara terpisah."
+          },
+          {
+            label: "Rekomendasikan penggabungan laporan keuangan PUMK ke dalam catatan kaki laporan keuangan umum tanpa audit terpisah demi efisiensi biaya KAP.",
+            subtext: "Mengonsolidasikan seluruh pos pendanaan UMK ke dalam audit laporan keuangan reguler untuk menghemat anggaran audit eksternal.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Melanggar Ketentuan Audit Terpisah PUMK.",
+            scoreDelta: 30,
+            effects: { gov: -16, obj: -6, rep: -6 },
+            explanation: "Berdasarkan Permen BUMN PER-1/MBU/03/2023, laporan keuangan tahunan Program Pendanaan UMK (PUMK) wajib diaudit oleh KAP secara terpisah dari audit laporan keuangan BUMN untuk pengesahan RUPS/Menteri."
+          }
+        ]
+      },
+      {
+        round: 2,
+        code: "MEMO #2.3",
+        unit: "Tim Sustainability Reporting (Emiten Papan Utama / Kelompok 1)",
+        headline: "Arsitektur Pelaporan PSPK 1 & 2, RPOJK, dan Kesiapan Ekspor EUDR",
+        description: "Menjelang tahun buku 2027, tim Sustainability mengusulkan agar penyusunan pengungkapan keberlanjutan mengikuti tren pelonggaran aturan di Eropa serta dikelola terpisah dari jadwal tutup buku akuntansi agar lebih fleksibel.",
+        reference: "PSPK 1 & 2 (Efektif 1 Jan 2027), RPOJK Kelompok 1 & EUDR (30 Des 2026)",
+        options: [
+          {
+            label: "Tunda penyelarasan pelaporan keberlanjutan hingga tahun buku 2028 karena paket Omnibus I di Eropa telah menyederhanakan kewajiban pelaporan global.",
+            subtext: "Menunggu konvergensi aturan internasional sebelum membangun sistem pengendalian data emisi dan ketertelusuran komoditas.",
+            quality: "danger",
+            verdict: "Gagal Kalibrasi Regulasi! Indonesia & EUDR Justru Menguat pada 2026–2027.",
+            scoreDelta: 0,
+            effects: { gov: -26, obj: -8, rep: -18 },
+            explanation: "Jangan terkecoh penyederhanaan CSRD di Eropa: di Indonesia, PSPK 1 & 2 dan RPOJK berlaku efektif 1 Januari 2027 (wajib verifikasi independen Kelompok 1), sementara EUDR berlaku 30 Desember 2026 dengan sanksi minimal 4% omzet UE."
+          },
+          {
+            label: "Dorong integrasi entitas pelapor, periode, dan materialitas data keberlanjutan dengan laporan keuangan untuk persiapan PSPK 1/2 dan verifikasi independen.",
+            subtext: "Membangun pengendalian internal data non-keuangan (serupa ICOFR) yang terhubung dengan laporan keuangan serta ketertelusuran rantai pasok.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +15, obj: +12, rep: +10 },
+            explanation: "Sangat akurat! PSPK 1 mewajibkan konektivitas langsung (entitas, periode, dan ambang materialitas) dengan laporan keuangan bertujuan umum, serta kesiapan data emisi GRK Scope 1–3 untuk verifikasi independen."
+          },
+          {
+            label: "Kelola pengungkapan PSPK 1 & 2 sebagai laporan narasi terpisah di bawah kendali Komunikasi Korporat agar tidak memperlambat jadwal rilis laporan keuangan.",
+            subtext: "Memisahkan tim penyusun dan siklus pelaporan keuangan dari laporan keberlanjutan demi menjaga kecepatan publikasi.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Melanggar Prinsip Konektivitas PSPK 1.",
+            scoreDelta: 30,
+            effects: { gov: -16, obj: -6, rep: -8 },
+            explanation: "Laporan keberlanjutan di bawah PSPK 1 tidak boleh lagi dikelola sebagai brosur komunikasi terpisah dari data akuntansi karena entitas dan periode pelaporannya wajib selaras dengan laporan keuangan."
+          }
+        ]
+      },
+
+      // --- RONDE 3: DETEKTOR FRAUD, SROI, & ANTI-GREENWASHING ---
+      {
+        round: 3,
+        code: "MEMO #3.1",
+        unit: "Unit Penyaluran Hibah & Kemitraan Sosial",
+        headline: "Prosedur Pengujian Penyaluran Dana Bantuan Sosial Rp2,5 Miliar",
+        description: "Dalam sampel audit penyaluran dana CSR tahun berjalan, ditemukan pencairan hibah Rp2,5 miliar kepada sebuah yayasan mitra baru untuk pengadaan paket alat kesehatan desa binaan yang diproses di luar mekanisme tender pengadaan reguler.",
+        reference: "Prosedur Audit Anti-Fraud Penyaluran Dana CSR",
+        options: [
+          {
+            label: "Lakukan uji kelengkapan dokumen pencairan dan Berita Acara Serah Terima (BAST) yang ditandatangani ketua yayasan sebagai bukti kecukupan audit.",
+            subtext: "Memastikan seluruh berkas otorisasi transfer dan tanda terima administratif telah lengkap sesuai alur pencairan dana.",
+            quality: "danger",
+            verdict: "Terjebak Audit Kosmetik! Celah Yayasan Terafiliasi & Mark-Up.",
+            scoreDelta: 0,
+            effects: { gov: -20, obj: -8, rep: -28 },
+            explanation: "Kelengkapan BAST administratif saja tidak mampu mendeteksi modus yayasan fiktif, konflik kepentingan pengurus/pejabat (seperti temuan KPK 2024–2026), maupun penggelembungan harga barang hibah."
+          },
+          {
+            label: "Jalankan verifikasi beneficial ownership yayasan penerima, pengujian keberadaan fisik (existence testing) di lokasi, serta price benchmarking barang hibah.",
+            subtext: "Menguji integritas pengurus yayasan, realisasi fisik di lapangan, dan kewajaran harga satuan pengadaan program CSR.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +14, obj: +12, rep: +16 },
+            explanation: "Sangat tajam! Kombinasi Third-Party Due Diligence (termasuk beneficial ownership), existence testing di lapangan, dan price benchmarking adalah prosedur kunci untuk memitigasi risiko korupsi dan gratifikasi dana CSR."
+          },
+          {
+            label: "Minta manajemen memotong alokasi anggaran hibah yayasan sebesar 50% tahun depan tanpa melakukan penelusuran lebih lanjut atas transaksi yang sudah cair.",
+            subtext: "Mengurangi eksposur risiko ke depan melalui pembatasan pagu anggaran tanpa membebani tim dengan investigasi lapangan.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Mengabaikan Potensi Fraud yang Sudah Terjadi.",
+            scoreDelta: 30,
+            effects: { gov: -10, obj: -8, rep: -16 },
+            explanation: "Memotong anggaran tahun depan tanpa menguji transaksi Rp2,5 miliar yang sudah cair berisiko membiarkan kerugian atau pelanggaran kepatuhan tetap tersembunyi."
+          }
+        ]
+      },
+      {
+        round: 3,
+        code: "MEMO #3.2",
+        unit: "Tim Lingkungan & Penilaian PROPER",
+        headline: "Validasi Metodologi Perhitungan SROI 5,2:1 untuk PROPER Emas",
+        description: "Untuk memenuhi kriteria Inovasi Sosial peringkat Emas PROPER, konsultan eksternal menyajikan perhitungan Social Return on Investment (SROI) dengan rasio 5,2:1. Dalam kertas kerjanya, seluruh peningkatan pendapatan warga binaan diklaim 100% berasal dari intervensi program perusahaan selama 5 tahun penuh tanpa penyesuaian.",
+        reference: "Permen LH/BPLH No. 7/2025 (Pasal 17 ayat 8) & Prinsip SROI",
+        options: [
+          {
+            label: "Terima rasio SROI 5,2:1 tersebut sebagai dasar klaim efisiensi kas perusahaan karena metodologi SROI telah diwajibkan dalam regulasi PROPER Emas.",
+            subtext: "Menggunakan rasio moneter tersebut untuk membuktikan bahwa setiap Rp1 dana CSR menghasilkan Rp5,2 kas langsung bagi perusahaan.",
+            quality: "danger",
+            verdict: "Miskonsepsi Finansial! Social Value Is Not Cash.",
+            scoreDelta: 0,
+            effects: { gov: -14, obj: -8, rep: -22 },
+            explanation: "Nilai sosial bukanlah kas perusahaan (social value is not cash). Mengklaim rasio SROI sebagai arus kas riil tanpa koreksi faktor pengurang menyebabkan overclaiming yang merusak kredibilitas laporan."
+          },
+          {
+            label: "Uji sensitivitas pemilihan proksi keuangan serta validasi penerapan faktor koreksi deadweight, attribution, displacement, dan drop-off sebelum dipublikasikan.",
+            subtext: "Menerapkan skeptisisme profesional atas asumsi monetisasi dampak sosial agar angka SROI objektif dan dapat dipertanggungjawabkan.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +12, rep: +12 },
+            explanation: "Tepat sekali! Tanpa pedoman baku dan pengujian empat faktor koreksi anti-overclaiming (deadweight, attribution, displacement, dan drop-off), rasio SROI tinggi mudah terlihat meyakinkan di atas kertas tanpa mencerminkan dampak riil."
+          },
+          {
+            label: "Rekomendasikan penghapusan seluruh perhitungan SROI dan ganti dengan survei kepuasan warga karena Permen LH 7/2025 tidak mewajibkan SROI.",
+            subtext: "Menghindari subjektivitas proksi keuangan dengan kembali ke metode pengukuran kualitatif konvensional.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Bertentangan dengan Syarat Wajib PROPER Emas.",
+            scoreDelta: 30,
+            effects: { gov: -16, obj: +4, rep: -4 },
+            explanation: "Permen LH/Kepala BPLH No. 7/2025 (Pasal 17 ayat 8) secara eksplisit mewajibkan program unggulan Inovasi Sosial untuk diukur menggunakan metode SROI pada tahap Beyond Compliance (Emas)."
+          }
+        ]
+      },
+      {
+        round: 3,
+        code: "MEMO #3.3",
+        unit: "Divisi Strategi Korporat & Pemasaran Produk",
+        headline: "Evaluasi Klaim 'Netral Karbon' dan Target Dekarbonisasi Publik",
+        description: "Manajemen berencana mencantumkan label '100% Netral Karbon' pada lini produk unggulan berdasarkan pembelian sertifikat offset eksternal, sekaligus mengumumkan komitmen 'Net Zero 2035' dalam pidato publik meskipun belum ada alokasi belanja modal (CapEx) maupun peta jalan teknisnya.",
+        reference: "Anti-Greenwashing (RPOJK Pasal 3 & EU Directive 2024/825) & Greenwishing",
+        options: [
+          {
+            label: "Izinkan klaim '100% Netral Karbon' selama perusahaan telah membeli sertifikat kredit karbon (carbon offset) dengan volume yang setara emisi tahunan.",
+            subtext: "Memastikan bukti pembelian sertifikat offset tersimpan lengkap sebagai dasar pembenaran klaim lingkungan pada kemasan produk.",
+            quality: "danger",
+            verdict: "Risiko Litigasi! Melanggar Larangan Klaim Offset & Memicu Greenwashing.",
+            scoreDelta: 0,
+            effects: { gov: -22, obj: -5, rep: -28 },
+            explanation: "Aturan anti-greenwashing modern (termasuk Empowering Consumers Directive EU 2024/825 dan Pasal 3 RPOJK) melarang klaim netral karbon berbasis offset semata tanpa bukti kinerja pengurangan emisi riil, serta mengkritisi target kosong (greenwishing)."
+          },
+          {
+            label: "Minta pembuktian jejak audit (audit trail) atas data operasional sebelum klaim dipublikasikan, serta pastikan target dekarbonisasi didukung peta jalan dan anggaran realistis.",
+            subtext: "Menyelaraskan klaim keberlanjutan dengan data operasional terverifikasi dan mencegah janji publik tanpa kesiapan eksekusi (greenwishing).",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +14, obj: +10, rep: +15 },
+            explanation: "Sangat akurat! Auditor melakukan consistency check agar klaim publik selaras dengan laporan keuangan auditan serta membenahi pengendalian data terlebih dahulu sebelum membuat pernyataan publik."
+          },
+          {
+            label: "Sarankan perusahaan untuk tidak pernah memublikasikan target maupun capaian keberlanjutan apa pun di laporan tahunan guna menghindari risiko litigasi sepenuhnya.",
+            subtext: "Menerapkan kebijakan diam total (total silence) atas seluruh informasi sosial dan lingkungan perusahaan.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Extreme Greenhushing Melanggar Kewajiban Keterbukaan.",
+            scoreDelta: 30,
+            effects: { gov: -18, obj: +4, rep: -6 },
+            explanation: "Greenhushing yang sehat adalah menahan klaim berlebihan sampai sistem data siap—bukan menahan pengungkapan wajib yang dipersyaratkan oleh regulasi OJK dan standar pelaporan."
+          }
+        ]
+      },
+
+      // --- RONDE 4: KALIBRASI THREE LINES MODEL 2026 ---
+      {
+        round: 4,
+        code: "MEMO #4.1",
+        unit: "Penyusunan Annual Audit Plan (Perusahaan Domestik Non-SDA Skala Menengah)",
+        headline: "Kalibrasi Alokasi Jam Audit ESG pada Entitas Anak Skala Menengah",
+        description: "Salah satu entitas anak merupakan perusahaan tertutup skala menengah domestik, bergerak di sektor non-SDA, tidak memiliki perjanjian pinjaman SLL, dan tidak mengekspor ke pasar teregulasi ketat. Seorang manajer mengusulkan pengalihan 60% jam audit siber dan keuangan untuk membentuk tim audit khusus ESG.",
+        reference: "IIA Risk in Focus 2026–2027 & Matriks Prioritas Proporsional",
+        options: [
+          {
+            label: "Realokasikan 60% jam audit tahunan dari audit siber dan likuiditas ke pembentukan tim khusus ESG demi mengikuti tren tata kelola global.",
+            subtext: "Menjadikan audit keberlanjutan sebagai prioritas utama di seluruh entitas anak tanpa membedakan eksposur regulasinya.",
+            quality: "danger",
+            verdict: "Overreaction! Alokasi Sumber Daya Audit Tidak Proporsional.",
+            scoreDelta: 0,
+            effects: { gov: -14, obj: -28, rep: -10 },
+            explanation: "Dalam IIA Risk in Focus 2026–2027, risiko iklim berada di peringkat #12 (19%), jauh di bawah Keamanan Siber (#1, 80%), Keuangan (#6), dan Fraud (#9). Menggerus kapasitas audit risiko inti demi tren adalah kekeliruan strategis."
+          },
+          {
+            label: "Keluarkan seluruh aktivitas CSR dan data keberlanjutan dari Audit Universe hingga perusahaan memiliki anggaran audit khusus yang terpisah.",
+            subtext: "Menunda seluruh pengujian transaksi sosial dan pajak CSR sampai tersedia tambahan alokasi dana dan personel spesialis.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Menciptakan 'Dangerous Combination'.",
+            scoreDelta: 30,
+            effects: { gov: -12, obj: +4, rep: -16 },
+            explanation: "Membiarkan CSR sepenuhnya tanpa pengawasan audit menciptakan 'dangerous combination' (eksposur koreksi pajak PP 93/2010 dan risiko fraud dana hibah tetap nyata meski entitas berskala menengah)."
+          },
+          {
+            label: "Kalibrasi porsi audit CSR secara proporsional berdasarkan profil risiko perusahaan dengan menyisipkan uji pajak PP 93/2010 dan anti-fraud dalam audit reguler.",
+            subtext: "Menjaga fokus sumber daya pada risiko inti sekaligus mencakup eksposur konkret (pajak & konflik kepentingan hibah) secara terintegrasi.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +16, rep: +12 },
+            explanation: "Brilian! Sesuai Matriks Prioritas Proporsional untuk profil risiko rendah, Internal Audit tidak perlu proyek ESG terpisah, cukup memasukkan transaksi CSR sebagai sub-sampel pada Audit Pajak dan Anti-Fraud."
+          }
+        ]
+      },
+      {
+        round: 4,
+        code: "MEMO #4.2",
+        unit: "Direktorat Operasional & Komite Keberlanjutan",
+        headline: "Pembagian Tata Kelola Kesiapan Pelaporan Keberlanjutan 2027",
+        description: "Dalam rapat koordinasi lintas divisi menjelang penerapan PSPK 1 & 2, terjadi perdebatan mengenai pembagian peran antara Unit CSR/Operasional, Manajemen Risiko/Kepatuhan, Komite Audit, dan Internal Audit agar tidak terjadi tumpang tindih maupun kekosongan kontrol.",
+        reference: "IIA Three Lines Model (Statement of Position, Juli 2026)",
+        options: [
+          {
+            label: "Tugaskan auditor internal untuk menyusun SOP uji tuntas mitra CSR dan mengambil alih perhitungan emisi Scope 1–3 agar datanya langsung siap diaudit.",
+            subtext: "Memanfaatkan keahlian metodologi auditor untuk membangun langsung dokumen operasional dan angka pelaporan perusahaan.",
+            quality: "danger",
+            verdict: "Pelanggaran Independensi! Lini Ketiga Mengambil Alih Peran Lini Pertama.",
+            scoreDelta: 0,
+            effects: { gov: +4, obj: -30, rep: -10 },
+            explanation: "Sesuai pembaruan IIA Three Lines Model 2026, Lini Pertama tetap merupakan pemilik risiko penuh yang bertanggung jawab menyusun SOP, menyeleksi mitra, dan menyusun laporan keberlanjutan."
+          },
+          {
+            label: "Minta Lini Pertama menyusun dan mengelola pengendalian data, Lini Kedua menetapkan kebijakan teknis, sementara Audit Internal mengevaluasi desain kontrolnya.",
+            subtext: "Menegaskan akuntabilitas operasional pada Lini 1, fungsi pemantauan pada Lini 2, serta peran assurance dan advisory independen pada Lini 3.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +16, rep: +10 },
+            explanation: "Kalibrasi yang sempurna! Pembagian tegas antara Lini Pertama (pemilik proses), Lini Kedua (penetapan kebijakan PSPK/TKBI/pajak & pemantauan), dan Lini Ketiga (assurance & advisory) menjaga tata kelola tetap sehat."
+          },
+          {
+            label: "Minta Komite Audit menandatangani persetujuan pencairan setiap proposal bantuan sosial di atas Rp100 juta sebagai bentuk pengawasan Lini Ketiga.",
+            subtext: "Menambahkan lapisan otorisasi berjenjang pada organ pengawas agar setiap transaksi sosial terkendali sebelum dana keluar.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Menarik Organ Pengawas ke Dalam Otorisasi Operasional.",
+            scoreDelta: 30,
+            effects: { gov: -10, obj: -20, rep: -5 },
+            explanation: "Otorisasi pencairan transaksi adalah kewenangan manajemen (Lini Pertama). Melibatkan Komite Audit atau Internal Audit dalam persetujuan operasional merusak batas independensi tata kelola."
+          }
+        ]
+      },
+      {
+        round: 4,
+        code: "MEMO #4.3",
+        unit: "Perencanaan Penugasan Audit Internal (CAE Desk)",
+        headline: "Penataan Personel Advisory 2026 dan Assurance PSPK 2027",
+        description: "Tim Audit Internal diminta memberikan layanan advisory pada Agustus 2026 untuk mengevaluasi kesiapan desain kontrol data PSPK 1 & 2, sebelum nantinya melaksanakan penugasan assurance formal atas laporan keberlanjutan perdana pada Februari 2027.",
+        reference: "Global Internal Audit Standards — Standard 2.2 & Standard 7.1",
+        options: [
+          {
+            label: "Tugaskan ketua tim yang merancang kerangka kontrol data PSPK pada Agustus 2026 untuk langsung memimpin audit assurance laporan PSPK pada Februari 2027 demi kesinambungan.",
+            subtext: "Mempertahankan personel yang sama agar proses audit tahun 2027 berjalan lebih cepat karena sudah memahami sistem sejak awal.",
+            quality: "danger",
+            verdict: "Pelanggaran Standar Global! Melanggar Cooling-Off Period 12 Bulan.",
+            scoreDelta: 0,
+            effects: { gov: -15, obj: -30, rep: -15 },
+            explanation: "Berdasarkan Standard 2.2 (Safeguarding Objectivity), CAE wajib mengatur penugasan personel secara terpisah dan mematuhi cooling-off period 12 bulan agar auditor tidak mengaudit hasil rancangannya sendiri."
+          },
+          {
+            label: "Pisahkan personel tim assurance pada 2027 dari personel yang memberikan layanan advisory desain kontrol pada 2026 guna menjaga objektivitas dan cooling-off 12 bulan.",
+            subtext: "Memastikan layanan konsultasi kesiapan data tetap berjalan tanpa mengorbankan independensi penugasan assurance tahun berikutnya.",
+            quality: "optimal",
+            verdict: "Keputusan Strategis Tepat!",
+            scoreDelta: 100,
+            effects: { gov: +12, obj: +16, rep: +10 },
+            explanation: "Tepat sekali! Pemisahan tim antara layanan advisory (2026) dan penugasan assurance (2027) serta kepatuhan terhadap aturan cooling-off 12 bulan menjaga objektivitas penuh fungsi Audit Internal."
+          },
+          {
+            label: "Batalkan seluruh layanan advisory kesiapan data pada 2026 karena Global Internal Audit Standards melarang fungsi audit internal memberikan jasa konsultasi.",
+            subtext: "Membatasi mandat fungsi audit murni pada pemeriksaan pasca-implementasi mulai tahun 2028.",
+            quality: "suboptimal",
+            verdict: "Kurang Tepat — Global Internal Audit Standards Memperbolehkan Advisory.",
+            scoreDelta: 35,
+            effects: { gov: -10, obj: +4, rep: -6 },
+            explanation: "Global Internal Audit Standards secara eksplisit mencakup layanan assurance maupun advisory (dengan komposisi ideal survei IIA Pulse sekitar 75% assurance dan 25% advisory), sepanjang objektivitas dijaga."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & GAME ENGINE
+    // =========================================================================
+    let state = {
+      auditorName: "Senior Internal Auditor",
+      currentIndex: 0,
+      score: 0,
+      gov: 65,
+      obj: 65,
+      rep: 65,
+      answered: false,
+      roundScores: { 1: 0, 2: 0, 3: 0, 4: 0 }
+    };
+
+    function toggleCheatSheet(show) {
+      playFx('click');
+      const modal = document.getElementById('cheatSheetModal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function startSimulation() {
+      playFx('click');
+      const inputName = document.getElementById('auditorNameInput').value.trim();
+      state = {
+        auditorName: inputName || "Senior Internal Auditor",
+        currentIndex: 0,
+        score: 0,
+        gov: 65,
+        obj: 65,
+        rep: 65,
+        answered: false,
+        roundScores: { 1: 0, 2: 0, 3: 0, 4: 0 }
+      };
+
+      document.getElementById('briefingScreen').classList.add('hidden');
+      document.getElementById('gameOverScreen').classList.add('hidden');
+      document.getElementById('debriefScreen').classList.add('hidden');
+      document.getElementById('gameplayScreen').classList.remove('hidden');
+
+      updateMetersUI(null);
+      renderCurrentCase();
+    }
+
+    function resetToBriefing() {
+      playFx('click');
+      document.getElementById('gameplayScreen').classList.add('hidden');
+      document.getElementById('gameOverScreen').classList.add('hidden');
+      document.getElementById('debriefScreen').classList.add('hidden');
+      document.getElementById('briefingScreen').classList.remove('hidden');
+    }
+
+    function clampValue(val) {
+      return Math.max(0, Math.min(100, val));
+    }
+
+    function updateMetersUI(deltas) {
+      const meters = [
+        { key: 'gov', valId: 'valGov', barId: 'barGov', deltaId: 'deltaGov', baseColor: 'bg-blue-500' },
+        { key: 'obj', valId: 'valObj', barId: 'barObj', deltaId: 'deltaObj', baseColor: 'bg-emerald-500' },
+        { key: 'rep', valId: 'valRep', barId: 'barRep', deltaId: 'deltaRep', baseColor: 'bg-amber-400' }
+      ];
+
+      meters.forEach(m => {
+        const val = state[m.key];
+        const barEl = document.getElementById(m.barId);
+        const valEl = document.getElementById(m.valId);
+        const deltaEl = document.getElementById(m.deltaId);
+
+        valEl.textContent = `${val}%`;
+        barEl.style.width = `${val}%`;
+
+        // Ubah warna bar ke merah jika kritis (<= 25%)
+        if (val <= 25) {
+          barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+        } else {
+          barEl.className = `h-full ${m.baseColor} rounded-full transition-all duration-500`;
+        }
+
+        if (deltas && deltas[m.key] !== 0) {
+          const d = deltas[m.key];
+          deltaEl.textContent = d > 0 ? `+${d}%` : `${d}%`;
+          deltaEl.className = `text-[11px] font-mono-code font-bold px-1.5 py-0.5 rounded animate-delta ${
+            d > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+          }`;
+          deltaEl.classList.remove('hidden');
+        } else {
+          deltaEl.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('liveScore').textContent = state.score;
+    }
+
+    function renderCurrentCase() {
+      state.answered = false;
+      const item = auditCases[state.currentIndex];
+      const roundObj = roundsInfo.find(r => r.id === item.round);
+
+      // Re-trigger animasi kartu
+      const cardContainer = document.getElementById('caseCardContainer');
+      cardContainer.classList.remove('animate-card-enter');
+      void cardContainer.offsetWidth;
+      cardContainer.classList.add('animate-card-enter');
+
+      document.getElementById('roundBadge').textContent = `RONDE ${item.round} / 4`;
+      document.getElementById('roundTitle').textContent = roundObj ? roundObj.title : '';
+      document.getElementById('caseCounter').textContent = `${state.currentIndex + 1} / ${auditCases.length}`;
+      document.getElementById('caseUnit').textContent = `Pengirim: ${item.unit}`;
+      document.getElementById('caseCode').textContent = item.code;
+      document.getElementById('caseHeadline').textContent = item.headline;
+      document.getElementById('caseDescription').textContent = item.description;
+
+      // Sembunyikan insight card
+      document.getElementById('auditInsightCard').classList.add('hidden');
+
+      // Render 3 tombol opsi
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = `
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+          Pilih Keputusan Kalibrasi Audit Anda:
+        </p>
+      `;
+
+      const letters = ['A', 'B', 'C'];
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `optBtn_${idx}`;
+        btn.type = 'button';
+        btn.onclick = () => selectOption(idx);
+        btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 transition group flex items-start gap-3.5 bg-white shadow-sm';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
+            ${letters[idx]}
+          </span>
+          <div class="flex-1">
+            <span class="font-bold text-slate-900 text-sm sm:text-base block leading-snug mb-1">${opt.label}</span>
+            <span class="text-xs text-slate-500 block leading-relaxed">${opt.subtext}</span>
+          </div>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const item = auditCases[state.currentIndex];
+      const chosen = item.options[selectedIdx];
+
+      playFx(chosen.quality);
+
+      // Update skor dan meteran
+      state.score += chosen.scoreDelta;
+      state.roundScores[item.round] += chosen.scoreDelta;
+      state.gov = clampValue(state.gov + chosen.effects.gov);
+      state.obj = clampValue(state.obj + chosen.effects.obj);
+      state.rep = clampValue(state.rep + chosen.effects.rep);
+
+      updateMetersUI(chosen.effects);
+
+      // Highlight tombol pilihan & disable semua tombol
+      item.options.forEach((opt, idx) => {
+        const btn = document.getElementById(`optBtn_${idx}`);
+        btn.disabled = true;
+
+        if (idx === selectedIdx) {
+          if (opt.quality === 'optimal') {
+            btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80 flex items-start gap-3.5 shadow-sm';
+            btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          } else if (opt.quality === 'suboptimal') {
+            btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-amber-500 bg-amber-50/80 flex items-start gap-3.5 shadow-sm';
+            btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-amber-500 text-white font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          } else {
+            btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-rose-500 bg-rose-50/80 flex items-start gap-3.5 shadow-sm';
+            btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-rose-600 text-white font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          }
+        } else if (opt.quality === 'optimal') {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/30 opacity-85 flex items-start gap-3.5';
+          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5';
+        } else {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50 opacity-50 flex items-start gap-3.5';
+        }
+      });
+
+      // Tampilkan Audit Insight Card
+      const insightCard = document.getElementById('auditInsightCard');
+      const iconBox = document.getElementById('insightIconBox');
+      const verdictEl = document.getElementById('insightVerdict');
+
+      if (chosen.quality === 'optimal') {
+        insightCard.className = 'mt-7 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-5 sm:p-6 animate-card-enter';
+        iconBox.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+        verdictEl.className = 'text-base sm:text-lg font-black block leading-tight text-emerald-950';
+      } else if (chosen.quality === 'suboptimal') {
+        insightCard.className = 'mt-7 rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-5 sm:p-6 animate-card-enter';
+        iconBox.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+        verdictEl.className = 'text-base sm:text-lg font-black block leading-tight text-amber-950';
+      } else {
+        insightCard.className = 'mt-7 rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-5 sm:p-6 animate-card-enter';
+        iconBox.className = 'w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        verdictEl.className = 'text-base sm:text-lg font-black block leading-tight text-rose-950';
+      }
+
+      verdictEl.textContent = chosen.verdict;
+      document.getElementById('insightRefTag').textContent = `Referensi: ${item.reference}`;
+      document.getElementById('insightExplanation').textContent = chosen.explanation;
+
+      // Render dampak meteran pills
+      const pillsEl = document.getElementById('impactSummaryPills');
+      pillsEl.innerHTML = '';
+      const effectLabels = [
+        { label: 'Gov', val: chosen.effects.gov },
+        { label: 'Obj', val: chosen.effects.obj },
+        { label: 'Int', val: chosen.effects.rep }
+      ];
+      effectLabels.forEach(ef => {
+        if (ef.val !== 0) {
+          const span = document.createElement('span');
+          span.className = ef.val > 0
+            ? 'px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800'
+            : 'px-2 py-1 rounded-lg bg-rose-100 text-rose-800';
+          span.textContent = `${ef.label} ${ef.val > 0 ? '+' : ''}${ef.val}%`;
+          pillsEl.appendChild(span);
+        }
+      });
+
+      // Ubah label tombol lanjut jika game over atau selesai
+      const nextBtn = document.getElementById('nextStepBtn');
+      const isFailed = state.gov <= 0 || state.obj <= 0 || state.rep <= 0;
+      if (isFailed) {
+        nextBtn.innerHTML = '<span>Lihat Evaluasi Kegagalan</span> <i class="fa-solid fa-arrow-right"></i>';
+      } else if (state.currentIndex === auditCases.length - 1) {
+        nextBtn.innerHTML = '<span>Lihat Debriefing & Gelar Akhir</span> <i class="fa-solid fa-award"></i>';
+      } else {
+        nextBtn.innerHTML = '<span>Lanjut ke Kasus Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+
+      insightCard.classList.remove('hidden');
+      insightCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function proceedNext() {
+      playFx('click');
+
+      // Cek apakah salah satu meteran menyentuh 0%
+      if (state.gov <= 0 || state.obj <= 0 || state.rep <= 0) {
+        triggerGameOver();
+        return;
+      }
+
+      if (state.currentIndex < auditCases.length - 1) {
+        state.currentIndex++;
+        renderCurrentCase();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        triggerDebriefing();
+      }
+    }
+
+    function triggerGameOver() {
+      document.getElementById('gameplayScreen').classList.add('hidden');
+      document.getElementById('gameOverScreen').classList.remove('hidden');
+
+      let title = "Keseimbangan Tata Kelola Runtuh!";
+      let reason = "Salah satu indikator kunci fungsi Internal Audit mencapai 0%.";
+
+      if (state.gov <= 0) {
+        title = "Krisis Kepatuhan Regulasi & Koreksi Pajak!";
+        reason = "Meteran Governance & Compliance menyentuh 0%. Perusahaan terpapar sanksi regulasi 2026–2027 (PSPK 1 & 2, RPOJK, EUDR) serta koreksi fiskal PP 93/2010 akibat lemahnya pengujian kriteria kepatuhan.";
+      } else if (state.obj <= 0) {
+        title = "Independensi & Proporsionalitas Audit Hilang!";
+        reason = "Meteran Audit Objectivity & Budget menyentuh 0%. Fungsi audit mengambil alih peran operasional Lini Pertama, melanggar cooling-off period 12 bulan, atau mengalokasikan jam audit secara tidak proporsional.";
+      } else if (state.rep <= 0) {
+        title = "Krisis Integritas, Fraud Hibah & Greenwashing!";
+        reason = "Meteran Reputation & Integrity menyentuh 0%. Celah konflik kepentingan pada yayasan penerima hibah, overclaiming rasio SROI, atau klaim lingkungan tanpa audit trail memicu skandal publik.";
+      }
+
+      document.getElementById('gameOverTitle').textContent = title;
+      document.getElementById('gameOverReason').textContent = reason;
+      document.getElementById('goGovVal').textContent = `${state.gov}%`;
+      document.getElementById('goObjVal').textContent = `${state.obj}%`;
+      document.getElementById('goRepVal').textContent = `${state.rep}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerDebriefing() {
+      document.getElementById('gameplayScreen').classList.add('hidden');
+      document.getElementById('debriefScreen').classList.remove('hidden');
+
+      document.getElementById('debriefAuditorName').textContent = state.auditorName.toUpperCase();
+      document.getElementById('finalTotalScore').textContent = `${state.score} / 1200`;
+      document.getElementById('finalGovPct').textContent = `${state.gov}%`;
+      document.getElementById('finalObjPct').textContent = `${state.obj}%`;
+      document.getElementById('finalRepPct').textContent = `${state.rep}%`;
+
+      // Tentukan gelar akhir berdasarkan skor
+      let rankTitle = "Trusted Strategic CAE";
+      let rankDesc = "Luar biasa! Anda berhasil mengkalibrasi seluruh isu CSR 2026–2027 dengan keseimbangan penuh antara kepatuhan regulasi, deteksi fraud, dan batas independensi Three Lines Model.";
+
+      if (state.score < 650) {
+        rankTitle = "Developing Assurance Analyst";
+        rankDesc = "Anda berhasil menyelesaikan simulasi, namun beberapa keputusan masih terjebak pada asumsi teknis pajak PP 93/2010, SROI, atau batas peran Lini Ketiga. Tinjau kembali Panduan 4 Pilar untuk mempertajam analisis.";
+      } else if (state.score < 950) {
+        rankTitle = "Balanced Risk-Based Auditor";
+        rankDesc = "Kinerja solid! Anda memahami fondasi utama ISO 26000, kesiapan PSPK 2027, dan anti-fraud CSR, dengan sedikit ruang penyempurnaan pada kalibrasi teknis regulasi.";
+      }
+
+      document.getElementById('debriefRankTitle').textContent = rankTitle;
+      document.getElementById('debriefRankDesc').textContent = rankDesc;
+
+      // Render breakdown per ronde
+      const breakdownEl = document.getElementById('roundBreakdownList');
+      breakdownEl.innerHTML = '';
+      roundsInfo.forEach(r => {
+        const rScore = state.roundScores[r.id];
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] font-mono-code font-bold text-indigo-600 block">RONDE ${r.id}</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900">${r.title}</span>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl font-mono-code font-black text-xs ${
+            rScore >= 250 ? 'bg-emerald-100 text-emerald-800' : rScore >= 130 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+          }">
+            ${rScore} / 300
+          </span>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
